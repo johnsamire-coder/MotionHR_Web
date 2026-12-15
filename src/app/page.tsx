@@ -8,11 +8,10 @@ import {
   ArrowLeft, Sparkles, Users, Clock, MapPin,
   BarChart3, Shield, CheckCircle2, Briefcase,
   Bell, DollarSign, FileSpreadsheet, GitBranch,
-  MessageCircle, Mail, PlayCircle, Building2, Zap,
+  MessageCircle, PlayCircle, Building2, Zap,
 } from "lucide-react";
 
 const WHATSAPP_URL = "https://wa.me/201501551593?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20MotionHR";
-const MAIL_URL  = "mailto:Jssolutions.eg@gmail.com";
 const DEMO_URL  = "/signup";
 
 export default function LandingPage() {
@@ -407,7 +406,7 @@ export default function LandingPage() {
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">{t.contactTitle}</h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.contactSub}</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 gap-5">
             <Link href={WHATSAPP_URL} target="_blank" className="rounded-3xl border border-border bg-card p-6 hover:shadow-lg transition">
               <div className="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center mb-4">
                 <MessageCircle className="w-6 h-6 text-green-600" />
@@ -415,14 +414,6 @@ export default function LandingPage() {
               <h3 className="text-xl font-bold mb-2">{t.wa}</h3>
               <p className="text-sm text-muted-foreground leading-7 mb-4">{t.waDesc}</p>
               <p dir="ltr" className="font-semibold">+20 01501551593</p>
-            </Link>
-            <Link href={MAIL_URL} className="rounded-3xl border border-border bg-card p-6 hover:shadow-lg transition">
-              <div className="w-12 h-12 rounded-2xl bg-brand-primary/10 flex items-center justify-center mb-4">
-                <Mail className="w-6 h-6 text-brand-primary" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">{t.mail}</h3>
-              <p className="text-sm text-muted-foreground leading-7 mb-4">{t.mailDesc}</p>
-              <p className="font-semibold break-all">Jssolutions.eg@gmail.com</p>
             </Link>
             <Link href={DEMO_URL} className="rounded-3xl border border-border bg-card p-6 hover:shadow-lg transition">
               <div className="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4">
