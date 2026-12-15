@@ -115,8 +115,7 @@ export function EmployeeSidebar() {
 
       <div className="p-4 border-t border-sidebar-border">
         <div className="text-[10px] text-sidebar-foreground/50 text-center leading-tight">
-          <div>{d.designedBy}</div>
-          <div className="font-semibold">{d.designedByName}</div>
+          <div className="font-semibold">© MotionHR</div>
         </div>
       </div>
     </aside>

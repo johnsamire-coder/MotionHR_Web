@@ -952,8 +952,6 @@ export const dict = {
     flexShiftDesc: "تسويات ساعات العمل للشيفت المرن",
     noFlexSettlements: "لا يوجد تسويات",
     // Footer
-    designedBy: "Designed by",
-    designedByName: "Eng/John Samir | JS Solutions",
   },
   en: {
     // Landing Page
@@ -1880,8 +1878,6 @@ export const dict = {
     flexShiftDesc: "Working hours settlements for flex shift",
     noFlexSettlements: "No settlements",
     // Footer
-    designedBy: "Designed by",
-    designedByName: "Eng/John Samir | JS Solutions",
   },
 } as const;
 
