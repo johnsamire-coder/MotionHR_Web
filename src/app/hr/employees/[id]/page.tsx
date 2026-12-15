@@ -56,6 +56,7 @@ interface EmployeeData {
   track_attendance?: boolean;
   weekly_off_days?: number[];
   weekly_off_label?: string;
+  weekly_off_since?: string | null;
   contract_type: string;
   contract_start_date?: string;
   contract_end_date?: string;
@@ -347,6 +348,7 @@ export default function EmployeeDetailPage() {
       worker_type: emp.worker_type || "office",
       track_attendance: emp.track_attendance ? "true" : "false",
       weekly_off_days: (emp.weekly_off_days || []).join(","),
+      weekly_off_since: emp.weekly_off_since || "",
       contract_type: emp.contract_type || "permanent",
       contract_end_date: emp.contract_end_date || "",
       basic_salary: String(emp.basic_salary ?? ""),
@@ -414,6 +416,7 @@ export default function EmployeeDetailPage() {
         has_insurance: form.has_insurance === "true",
         track_attendance: form.track_attendance === "true",
         weekly_off_days: (form.weekly_off_days || "").split(",").filter(Boolean).map(Number),
+        weekly_off_since: form.weekly_off_since || null,
       };
 
       const res = await fetch(`/api/employees/${params.id}`, {
@@ -831,10 +834,20 @@ export default function EmployeeDetailPage() {
                         );
                       })}
                     </div>
+                    {(form.weekly_off_days || "") !== "" && (
+                      <div className="max-w-xs">
+                        <FField
+                          label={ar ? "من تاريخ" : "From date"}
+                          value={form.weekly_off_since}
+                          onChange={v => set("weekly_off_since", v)}
+                          type="date"
+                        />
+                      </div>
+                    )}
                     <p className="text-xs text-muted-foreground">
                       {ar
-                        ? "لو اخترت يوم، هو اللي يتحسب إجازة الموظف بدل أيام الشيفت. سيبها فاضية عشان يمشي على أيام الشيفت."
-                        : "If set, these days replace the shift's days off for this employee. Leave empty to follow the shift."}
+                        ? "لو اخترت يوم، هو اللي يتحسب إجازة الموظف بدل أيام الشيفت من التاريخ ده (لو سيبت التاريخ فاضي: من النهارده). سيب الأيام فاضية عشان يمشي على أيام الشيفت."
+                        : "If set, these days replace the shift's days off from this date (empty date: from today). Leave the days empty to follow the shift."}
                     </p>
                   </div>
                 </div>
