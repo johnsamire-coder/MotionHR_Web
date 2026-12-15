@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, Sparkles, MessageCircle, AlertTriangle } from "lucide-react";
+import { X, Sparkles, Mail, AlertTriangle } from "lucide-react";
 import { STORAGE_KEYS } from "@/lib/constants/config";
 import { useLangStore } from "@/lib/stores/language";
 
-const WHATSAPP_URL = "https://wa.me/201501551593?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20MotionHR";
+const CONTACT_URL = "mailto:motionhr.eg@gmail.com?subject=MotionHR%20Subscription";
 
 interface SubStatus {
   success: boolean;
@@ -104,11 +104,10 @@ export function TrialBanner() {
 
         <div className="flex items-center gap-2">
           <Link
-            href={WHATSAPP_URL}
-            target="_blank"
+            href={CONTACT_URL}
             className="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 backdrop-blur px-3 py-1.5 rounded-lg text-sm font-semibold transition"
           >
-            <MessageCircle className="w-4 h-4" />
+            <Mail className="w-4 h-4" />
             {isUrgent
               ? ar
                 ? "🔥 اشترك دلوقتي"

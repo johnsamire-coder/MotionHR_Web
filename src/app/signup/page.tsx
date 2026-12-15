@@ -7,7 +7,7 @@ import Link from "next/link";
 import { toast } from "@/lib/i18n/toast";
 import {
   ArrowLeft, Building2, User, Mail, Phone, Lock,
-  Loader2, CheckCircle2, MessageCircle, Copy, KeyRound,
+  Loader2, CheckCircle2, Copy, KeyRound,
   AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ import { useLangStore } from "@/lib/stores/language";
 import { useAuthStore } from "@/lib/stores/auth";
 import { STORAGE_KEYS } from "@/lib/constants/config";
 
-const WHATSAPP_URL = "https://wa.me/201501551593";
+const CONTACT_URL = "mailto:motionhr.eg@gmail.com?subject=MotionHR";
 
 interface SignupResult {
   username: string;
@@ -81,13 +81,13 @@ export default function SignupPage() {
     login:          ar ? "سجل دخول" : "Login",
     backHome:       ar ? "العودة للرئيسية" : "Back to Home",
     orWhatsapp:     ar ? "أو تواصل معانا مباشرة" : "Or contact us directly",
-    whatsappBtn:    ar ? "احجز ديمو على واتساب" : "Book WhatsApp Demo",
+    whatsappBtn:    ar ? "احجز ديمو بالإيميل" : "Book a Demo by Email",
     passMismatch:   ar ? "كلمة السر غير متطابقة" : "Passwords don't match",
     passTooShort:   ar ? "كلمة السر يجب 6 حروف على الأقل" : "Password must be at least 6 chars",
     features: [
       ar ? `${planLimits.max_employees} موظفين + مدير` : `${planLimits.max_employees} employees + admin`,
       ar ? "كل ميزات النظام" : "All system features",
-      ar ? "دعم فني على واتساب" : "WhatsApp support",
+      ar ? "دعم فني بالإيميل" : "Email support",
       ar ? "بدون بطاقة ائتمان" : "No credit card",
     ],
   };
@@ -296,9 +296,9 @@ export default function SignupPage() {
                   <ArrowLeft className={`w-4 h-4 ${ar ? "" : "rotate-180"}`} />
                 </Button>
 
-                <Link href={WHATSAPP_URL} target="_blank">
+                <Link href={CONTACT_URL}>
                   <Button variant="outline" className="w-full gap-2 h-11 border-green-500/30 text-green-700 hover:bg-green-500/5">
-                    <MessageCircle className="w-4 h-4" />
+                    <Mail className="w-4 h-4" />
                     {ar ? "احتاج مساعدة؟ اتواصل معانا" : "Need help? Contact us"}
                   </Button>
                 </Link>
@@ -451,9 +451,9 @@ export default function SignupPage() {
 
           <div className="mt-6 pt-6 border-t">
             <p className="text-center text-sm text-muted-foreground mb-3">{t.orWhatsapp}</p>
-            <Link href={WHATSAPP_URL} target="_blank">
+            <Link href={CONTACT_URL}>
               <Button variant="outline" className="w-full gap-2 h-11 border-green-500/30 text-green-700 hover:bg-green-500/5">
-                <MessageCircle className="w-5 h-5" />
+                <Mail className="w-5 h-5" />
                 {t.whatsappBtn}
               </Button>
             </Link>

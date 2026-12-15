@@ -8,10 +8,11 @@ import {
   ArrowLeft, Sparkles, Users, Clock, MapPin,
   BarChart3, Shield, CheckCircle2, Briefcase,
   Bell, DollarSign, FileSpreadsheet, GitBranch,
-  MessageCircle, PlayCircle, Building2, Zap,
+  Mail, PlayCircle, Building2, Zap,
 } from "lucide-react";
 
-const WHATSAPP_URL = "https://wa.me/201501551593?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20MotionHR";
+const CONTACT_EMAIL = "motionhr.eg@gmail.com";
+const CONTACT_URL = "mailto:motionhr.eg@gmail.com?subject=MotionHR";
 const DEMO_URL  = "/signup";
 
 export default function LandingPage() {
@@ -26,7 +27,7 @@ export default function LandingPage() {
     h1b:           ar ? "لحد صافي المرتب" : "to net salary",
     h1c:           ar ? "كل تشغيل شركتك في مكان واحد" : "your entire company runs in one place",
     subtitle:      ar ? "MotionHR مش مجرد HR System. ده نظام تشغيل فعلي للشركة: حضور، طلبات، إجازات، مأموريات، فرق ميدانية، سياسات، مرتبات، وتقارير تنفيذية — في تجربة واحدة." : "MotionHR is not just an HR system. It's a real operations platform: attendance, requests, leaves, missions, field teams, policies, payroll, and executive reports — all in one.",
-    cta1:          ar ? "اتكلم معايا على واتساب" : "Chat on WhatsApp",
+    cta1:          ar ? "راسلنا على الإيميل" : "Email Us",
     cta2:          ar ? "جرّب النسخة التجريبية" : "Try the Demo",
     check1:        ar ? "حضور + GPS + فرق ميدانية" : "Attendance + GPS + Field Teams",
     check2:        ar ? "مرتبات + بدلات + خصومات" : "Payroll + Allowances + Deductions",
@@ -38,7 +39,7 @@ export default function LandingPage() {
     nav4:          ar ? "تواصل" : "Contact",
     navDemo:       ar ? "جرّب النسخة" : "Try Demo",
     navCTA:        ar ? "احجز ديمو" : "Book Demo",
-    floatWA:       ar ? "تواصل واتساب" : "WhatsApp Us",
+    floatWA:       ar ? "راسلنا" : "Email Us",
     painTitle:     ar ? "لو عندك واحدة من المشاكل دي، MotionHR معمول لك" : "If you have any of these problems, MotionHR is built for you",
     painSub:       ar ? "إحنا بنحل الفجوة اللي بتحصل بين التشغيل اليومي، متابعة المدير، وسيطرة الإدارة على المرتبات والتقارير." : "We bridge the gap between daily operations, manager visibility, and HR control over payroll and reports.",
     featTitle:     ar ? "كل اللي تحتاجه لإدارة التشغيل اليومي" : "Everything you need to run daily operations",
@@ -49,17 +50,15 @@ export default function LandingPage() {
     wfSub:         ar ? "MotionHR بيربط التشغيل الحقيقي للشركة في فلو واحد واضح." : "MotionHR connects your real operations in one clear flow.",
     demoReady:     ar ? "Demo Ready" : "Demo Ready",
     demoTitle:     ar ? "لو عايز تشوف النظام فعلاً، جرّبه أو كلمني الآن" : "Want to see MotionHR in action? Try it or contact us",
-    demoSub:       ar ? "تقدر تدخل تشوف الواجهة، أو تبعتلي على واتساب وأرتب لك عرض مباشر." : "Explore the interface yourself or message us on WhatsApp for a live demo.",
+    demoSub:       ar ? "تقدر تدخل تشوف الواجهة، أو تبعتلنا إيميل ونرتب لك عرض مباشر." : "Explore the interface yourself or email us for a live demo.",
     demo1Title:    ar ? "نسخة تجريبية" : "Try the Demo",
     demo1Desc:     ar ? "ادخل على النظام وشوف التدفقات الرئيسية." : "Access the system and explore the main flows.",
     demo1Btn:      ar ? "جرّب النسخة الآن" : "Try Now",
     demo2Title:    ar ? "عرض مباشر مع المطور" : "Live Demo with Developer",
-    demo2Desc:     ar ? "لو عايز أعرفك على النظام حسب نشاط شركتك، ابعتلي على واتساب." : "Want a walkthrough tailored to your business? Message us on WhatsApp.",
-    demo2Btn:      ar ? "احجز ديمو واتساب" : "Book WhatsApp Demo",
+    demo2Desc:     ar ? "لو عايز نعرفك على النظام حسب نشاط شركتك، ابعتلنا إيميل." : "Want a walkthrough tailored to your business? Email us.",
+    demo2Btn:      ar ? "احجز ديمو بالإيميل" : "Book a Demo by Email",
     contactTitle:  ar ? "جاهز تشوف MotionHR على شركتك؟" : "Ready to see MotionHR on your company?",
-    contactSub:    ar ? "أسرع طريقة: ابعت رسالة واتساب، أو راسلنا على الإيميل، أو ادخل النسخة التجريبية." : "Fastest way: send a WhatsApp message, email us, or jump into the demo.",
-    wa:            ar ? "واتساب مباشر" : "WhatsApp Direct",
-    waDesc:        ar ? "أسرع قناة تواصل لو عايز رد سريع أو حجز ديمو." : "Fastest channel for quick answers or booking a demo.",
+    contactSub:    ar ? "راسلنا على الإيميل، أو ادخل النسخة التجريبية." : "Email us, or jump into the demo.",
     mail:          ar ? "البريد الإلكتروني" : "Email Us",
     mailDesc:      ar ? "مناسب لو عايز تبعت تفاصيل شركتك أو طلب رسمي." : "Ideal for sending company details or formal requests.",
     demoCard:      ar ? "جرّب النظام" : "Try the System",
@@ -67,7 +66,7 @@ export default function LandingPage() {
     liveOverview:  ar ? "نظرة مباشرة على التشغيل" : "Live Operations Overview",
     portals3:      ar ? "بوابات النظام" : "System Portals",
     bookLive:      ar ? "احجز عرض مباشر" : "Book a Live Demo",
-    waFastest:     ar ? "واتساب أسرع طريق للقرار" : "WhatsApp is the fastest way",
+    waFastest:     ar ? "راسلنا على الإيميل" : "Email us anytime",
   };
 
   const painPoints = ar
@@ -106,11 +105,11 @@ export default function LandingPage() {
   return (
     <div dir={dir} className="min-h-screen bg-background text-foreground">
 
-      {/* Floating WhatsApp */}
-      <Link href={WHATSAPP_URL} target="_blank"
+      {/* Floating contact */}
+      <Link href={CONTACT_URL}
         className={`fixed bottom-5 z-50 ${ar ? "left-5" : "right-5"}`}>
         <div className="flex items-center gap-3 rounded-full bg-green-500 text-white px-5 py-3 shadow-2xl hover:bg-green-600 transition-all hover:scale-[1.02]">
-          <MessageCircle className="w-5 h-5" />
+          <Mail className="w-5 h-5" />
           <span className="text-sm font-semibold">{t.floatWA}</span>
         </div>
       </Link>
@@ -144,7 +143,7 @@ export default function LandingPage() {
               <Link href={DEMO_URL}>
                 <Button variant="ghost" size="sm">{t.navDemo}</Button>
               </Link>
-              <Link href={WHATSAPP_URL} target="_blank">
+              <Link href={CONTACT_URL}>
                 <Button size="sm" className="gap-2">
                   {t.navCTA}
                   <ArrowLeft className={`w-4 h-4 ${ar?"":"rotate-180"}`} />
@@ -175,9 +174,9 @@ export default function LandingPage() {
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground leading-8 mb-8 max-w-2xl">{t.subtitle}</p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
-                <Link href={WHATSAPP_URL} target="_blank" className="w-full sm:w-auto">
+                <Link href={CONTACT_URL} className="w-full sm:w-auto">
                   <Button size="lg" className="w-full gap-2 h-12 px-8 text-base">
-                    {t.cta1}<MessageCircle className="w-4 h-4" />
+                    {t.cta1}<Mail className="w-4 h-4" />
                   </Button>
                 </Link>
                 <Link href={DEMO_URL} className="w-full sm:w-auto">
@@ -250,7 +249,7 @@ export default function LandingPage() {
               <div className={`absolute -bottom-5 ${ar?"-left-5":"-right-5"} hidden md:block rounded-2xl bg-white shadow-xl border border-border px-4 py-3`}>
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center">
-                    <MessageCircle className="w-5 h-5 text-green-600" />
+                    <Mail className="w-5 h-5 text-green-600" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold">{t.bookLive}</p>
@@ -379,11 +378,11 @@ export default function LandingPage() {
                 </div>
                 <div className="rounded-2xl bg-white/10 px-4 py-4">
                   <div className="flex items-center gap-3 mb-2">
-                    <MessageCircle className="w-5 h-5" />
+                    <Mail className="w-5 h-5" />
                     <p className="font-semibold">{t.demo2Title}</p>
                   </div>
                   <p className="text-sm text-white/80 leading-7">{t.demo2Desc}</p>
-                  <Link href={WHATSAPP_URL} target="_blank" className="inline-block mt-4">
+                  <Link href={CONTACT_URL} className="inline-block mt-4">
                     <Button variant="secondary" className="gap-2">
                       {t.demo2Btn}<ArrowLeft className={`w-4 h-4 ${ar?"":"rotate-180"}`} />
                     </Button>
@@ -407,13 +406,13 @@ export default function LandingPage() {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t.contactSub}</p>
           </div>
           <div className="grid md:grid-cols-2 gap-5">
-            <Link href={WHATSAPP_URL} target="_blank" className="rounded-3xl border border-border bg-card p-6 hover:shadow-lg transition">
+            <Link href={CONTACT_URL} className="rounded-3xl border border-border bg-card p-6 hover:shadow-lg transition">
               <div className="w-12 h-12 rounded-2xl bg-green-500/10 flex items-center justify-center mb-4">
-                <MessageCircle className="w-6 h-6 text-green-600" />
+                <Mail className="w-6 h-6 text-green-600" />
               </div>
-              <h3 className="text-xl font-bold mb-2">{t.wa}</h3>
-              <p className="text-sm text-muted-foreground leading-7 mb-4">{t.waDesc}</p>
-              <p dir="ltr" className="font-semibold">+20 01501551593</p>
+              <h3 className="text-xl font-bold mb-2">{t.mail}</h3>
+              <p className="text-sm text-muted-foreground leading-7 mb-4">{t.mailDesc}</p>
+              <p dir="ltr" className="font-semibold">{CONTACT_EMAIL}</p>
             </Link>
             <Link href={DEMO_URL} className="rounded-3xl border border-border bg-card p-6 hover:shadow-lg transition">
               <div className="w-12 h-12 rounded-2xl bg-brand-accent/10 flex items-center justify-center mb-4">
