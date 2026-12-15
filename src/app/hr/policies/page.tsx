@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, type ComponentType } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Clock, Calendar, FileText, Banknote, ShieldAlert,
   Receipt, Landmark, RefreshCw, Plus, Edit2, Loader2, CheckCircle2,

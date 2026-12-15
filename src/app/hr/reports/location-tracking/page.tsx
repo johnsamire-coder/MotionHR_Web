@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { MapPin, Users, Activity, Clock, Calendar, Search, Loader2, ChevronLeft, ChevronRight, Navigation, LogIn, LogOut, Download, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

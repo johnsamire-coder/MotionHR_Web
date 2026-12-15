@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Building2, Info, BarChart3, DollarSign, Loader2, Save,
   Users, Briefcase, MapPin, Phone, Mail, Globe,

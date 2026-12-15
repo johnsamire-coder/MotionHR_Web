@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Shield, Heart, Save, Loader2, Info,
   Users, Building2, User, Layers, Percent, DollarSign,

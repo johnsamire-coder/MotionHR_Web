@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   ArrowLeft, Building2, User, Mail, Phone, Lock,
   Loader2, CheckCircle2, MessageCircle, Copy, KeyRound,

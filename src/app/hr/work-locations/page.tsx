@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Map as MapIcon, Loader2, Plus, MapPin, Users,
   CheckCircle, Clock, XCircle, Building2

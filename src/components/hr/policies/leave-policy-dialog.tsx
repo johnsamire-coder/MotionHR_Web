@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Calendar, Save, Loader2, Info, CheckCircle2,
 } from "lucide-react";

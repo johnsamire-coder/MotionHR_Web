@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { Calendar, Plus, Trash2, Loader2, ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLangStore } from "@/lib/stores/language";

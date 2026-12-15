@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Shield, Save, Loader2, Info, Clock, Plus, Trash2, ChevronDown, ChevronUp,
 } from "lucide-react";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { ShieldCheck, Loader2, Clock, TrendingUp, Activity } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useDict, useLangStore } from "@/lib/stores/language";

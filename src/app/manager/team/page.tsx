@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Users, Search, Loader2, UserCheck, UserX, Phone, Mail,
   ChevronRight, Building2, Briefcase,

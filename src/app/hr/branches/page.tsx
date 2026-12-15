@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Plus, MapPin, Users, Phone, Star, Loader2, Edit3, Trash2, CheckCircle2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

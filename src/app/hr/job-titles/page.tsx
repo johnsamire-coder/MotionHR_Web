@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Briefcase, Users, Plus, Loader2, Edit, Trash2, MoreVertical } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

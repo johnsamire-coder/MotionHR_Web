@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Calendar, Search, Loader2, CheckCircle2, XCircle,
   Clock, Plus, Download, Activity, AlertTriangle, FileText,

@@ -6,7 +6,7 @@ import { Download, Building2, Key, User, FileSpreadsheet, FileText, Loader2, Sea
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { useLangStore } from "@/lib/stores/language";
 
 const STORAGE_KEYS = { token: "motionhr_token" };

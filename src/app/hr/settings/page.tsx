@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   User, Shield, Palette, Loader2, Save, Eye, EyeOff,
   Lock, Mail, Bell, Globe, Sun, Moon, Monitor,

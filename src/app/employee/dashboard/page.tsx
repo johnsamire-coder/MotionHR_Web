@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   Clock, LogIn, LogOut, Pause, Play,
   Calendar, FileText, Briefcase, ChevronRight,

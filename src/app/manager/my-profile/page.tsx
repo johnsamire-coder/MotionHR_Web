@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   User, Mail, Phone, MapPin, Briefcase, Calendar,
   Building2, Loader2, CheckCircle2, DollarSign,

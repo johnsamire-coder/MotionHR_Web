@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   ArrowLeft, ArrowRight, Briefcase, Loader2, Save,
   Calendar, Coffee, Zap, MousePointerClick, Bell, Radar,

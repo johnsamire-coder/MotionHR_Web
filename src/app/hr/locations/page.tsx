@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   MapPin, Users, Clock, Activity, RefreshCw, Search,
   Loader2, Wifi, WifiOff, Navigation,

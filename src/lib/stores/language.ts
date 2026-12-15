@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { setI18nLang } from "@/lib/i18n/translate";
 
 type Lang = "ar" | "en";
 
@@ -15,6 +16,7 @@ export const useLangStore = create<LangState>()(
       lang: "ar",
       setLang: (lang) => {
         set({ lang });
+        setI18nLang(lang);
         if (typeof document !== "undefined") {
           document.documentElement.lang = lang;
           document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -22,7 +24,12 @@ export const useLangStore = create<LangState>()(
       },
       isRTL: () => get().lang === "ar",
     }),
-    { name: "motionhr_language" }
+    {
+      name: "motionhr_language",
+      onRehydrateStorage: () => (state) => {
+        if (state?.lang) setI18nLang(state.lang);
+      },
+    }
   )
 );
 

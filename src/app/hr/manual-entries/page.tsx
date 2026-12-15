@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   TrendingDown, Award, DollarSign, Plus, Check, X, Loader2,
   Clock, CheckCircle2, XCircle, Calendar, User, FileText, Trash2, Edit2,
@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import ManualEntryDialog, { EntryType } from "@/components/hr/manual-entry-dialog";
 import { useLangStore } from "@/lib/stores/language";
 import { STORAGE_KEYS } from "@/lib/constants/config";
+import { tr } from "@/lib/i18n/translate";
 
 // بحث عربي مايفرّقش بين ي/ى، أ/إ/آ/ا، ة/ه، والتشكيل والمسافات الزيادة
 const normAr = (s: string) =>
@@ -508,7 +509,7 @@ export default function ManualEntriesPage() {
         <Button onClick={() => { setEditingEntryId(null); setShowCreateDialog(true); }}
           className={`gap-2 bg-${config.color}-600 hover:bg-${config.color}-700`}>
           <Plus className="w-4 h-4" />
-          {ar ? `طلب ${config.name_singular}` : `Request ${config.name_singular}`}
+          {ar ? `طلب ${config.name_singular}` : `Request ${tr(config.name_singular)}`}
         </Button>
       </div>
 

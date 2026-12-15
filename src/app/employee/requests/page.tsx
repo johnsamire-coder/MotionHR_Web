@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   FileText, ChevronRight, ChevronLeft, Loader2,
   Plus, X, Send, Clock, CheckCircle2, XCircle,

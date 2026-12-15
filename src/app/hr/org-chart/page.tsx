@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import {
   GitBranch, Users, Loader2, Crown, ChevronDown, ChevronRight,
   User, Building2,

@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useLangStore } from "@/lib/stores/language";
 import { STORAGE_KEYS } from "@/lib/constants/config";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 
 const STATUS_VIEW: Record<string, { ar: string; en: string; cls: string }> = {
   approved: { ar: "موافق", en: "Approved", cls: "bg-emerald-500/10 text-emerald-700" },

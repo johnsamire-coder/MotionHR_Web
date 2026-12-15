@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import ExcelJS from "exceljs";

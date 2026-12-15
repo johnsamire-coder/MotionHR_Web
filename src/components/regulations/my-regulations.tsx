@@ -3,7 +3,7 @@
 // لوائح الشركة اللي تخص الموظف (للموظف وللمدير): عرض اللائحة والمرفق وزرار الموافقة
 
 import { useState, useEffect, useCallback } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { ScrollText, CheckCircle2, Loader2, Download } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

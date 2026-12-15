@@ -2,7 +2,7 @@
 
 // كشف المرتب للموظف وللمدير (نفس الشاشة): نفس البنود اللي في تطبيق الموبايل
 import { useState, useEffect, useMemo } from "react";
-import { toast } from "sonner";
+import { toast } from "@/lib/i18n/toast";
 import { Wallet, Loader2, TrendingUp, TrendingDown, Calendar, Download, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
