@@ -1,0 +1,308 @@
+diff --git a/landing/views.py b/landing/views.py
+index f558af7..0db16ea 100644
+--- a/landing/views.py
++++ b/landing/views.py
+@@ -411,8 +411,7 @@ def free_trial_register(request):
+     context = {
+         'page_title': 'ابدأ تجربتك المجانية',
+         'trial_days': TRIAL_DAYS,
+-        'sales_phone': '(+20)01501551593',
+-        'sales_whatsapp': '2001501551593',
++        'sales_email': settings.MOTIONHR_SALES_CONTACT.get('email', ''),
+     }
+     return render(request, 'landing/free_trial_register.html', context)
+ 
+@@ -427,8 +426,7 @@ def free_trial_success(request):
+     context = {
+         'page_title': 'تم إنشاء حسابك بنجاح',
+         'trial_data': trial_data,
+-        'sales_phone': '(+20)01501551593',
+-        'sales_whatsapp': '2001501551593',
++        'sales_email': settings.MOTIONHR_SALES_CONTACT.get('email', ''),
+     }
+     return render(request, 'landing/free_trial_success.html', context)
+ 
+diff --git a/motionhr/settings.py b/motionhr/settings.py
+index 4627580..0a8ae9a 100644
+--- a/motionhr/settings.py
++++ b/motionhr/settings.py
+@@ -195,9 +195,9 @@ DEFAULT_FROM_EMAIL = f'MotionHR <{EMAIL_HOST_USER}>'
+ # ─────────────────────────────────────────────
+ MOTIONHR_SALES_CONTACT = {
+     'company_name': 'MotionHR',
+-    'phone':        '+201501551593',
+-    'whatsapp':     '201501551593',
+-    'email':        '',
++    'phone':        '',
++    'whatsapp':     '',
++    'email':        'motionhr.eg@gmail.com',
+     'facebook':     '',
+     'website':      '',
+ }
+diff --git a/subscriptions/views.py b/subscriptions/views.py
+index 21829c4..a95f01b 100644
+--- a/subscriptions/views.py
++++ b/subscriptions/views.py
+@@ -627,9 +627,7 @@ def feature_upsell_page(request, feature_code):
+         'feature': feature,
+         'feature_code': feature_code,
+         'page_title': feature['title'],
+-        'sales_phone': '(+20) 015 0155 1593',
+-        'sales_whatsapp': '2001501551593',
+-        'sales_email': '',
++        'sales_email': django_settings.MOTIONHR_SALES_CONTACT.get('email', ''),
+     }
+     return render(request, 'subscriptions/upsell_page.html', context)
+ 
+diff --git a/templates/landing/_footer.html b/templates/landing/_footer.html
+index e4bceb0..160a5e5 100644
+--- a/templates/landing/_footer.html
++++ b/templates/landing/_footer.html
+@@ -39,10 +39,8 @@
+               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+             </svg>
+           </a>
+-          <a href="https://wa.me/201501551593" class="social-icon whatsapp" title="WhatsApp" target="_blank">
+-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+-            </svg>
++          <a href="mailto:motionhr.eg@gmail.com" class="social-icon email" title="Email">
++            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+           </a>
+         </div>
+       </div>
+@@ -76,16 +74,8 @@
+         <h4 class="footer-title" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</h4>
+         <ul class="footer-contact">
+           <li>
+-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+-              <path d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"/>
+-            </svg>
+-            <a href="tel:+201501551593" dir="ltr">+20 150 155 1593</a>
+-          </li>
+-          <li>
+-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+-            </svg>
+-            <a href="https://wa.me/201501551593" target="_blank" data-ar="واتساب" data-en="WhatsApp">واتساب</a>
++            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
++            <a href="mailto:motionhr.eg@gmail.com" dir="ltr">motionhr.eg@gmail.com</a>
+           </li>
+         </ul>
+       </div>
+diff --git a/templates/landing/coming_soon.html b/templates/landing/coming_soon.html
+index 214673d..f2407da 100644
+--- a/templates/landing/coming_soon.html
++++ b/templates/landing/coming_soon.html
+@@ -279,9 +279,9 @@
+           <span>🚀</span>
+           <span data-ar="احصل على عرض سعر الآن" data-en="Get Quote Now">احصل على عرض سعر الآن</span>
+         </a>
+-        <a href="https://wa.me/201501551593" class="btn btn-secondary" target="_blank">
+-          <span>💬</span>
+-          <span data-ar="تواصل واتساب" data-en="WhatsApp">تواصل واتساب</span>
++        <a href="mailto:motionhr.eg@gmail.com" class="btn btn-secondary">
++          <span>✉️</span>
++          <span data-ar="راسلنا بالإيميل" data-en="Email Us">راسلنا بالإيميل</span>
+         </a>
+       </div>
+ 
+diff --git a/templates/landing/contact.html b/templates/landing/contact.html
+index da8153d..44fc79c 100644
+--- a/templates/landing/contact.html
++++ b/templates/landing/contact.html
+@@ -58,31 +58,6 @@
+     <div class="col-lg-4">
+       <h5 class="fw-bold mb-4">تواصل مباشر</h5>
+ 
+-      <a href="https://wa.me/{{ contact_info.whatsapp|default:'201501551593' }}"
+-         target="_blank"
+-         class="contact-card mb-3 text-decoration-none"
+-         style="background: linear-gradient(135deg, #25D366, #128C7E);">
+-        <div class="d-flex align-items-center gap-3 text-white">
+-          <i class="bi bi-whatsapp fs-2"></i>
+-          <div>
+-            <div class="fw-bold">واتساب</div>
+-            <small><span dir="ltr">{{ contact_info.phone|default:"+201501551593" }}</span></small>
+-          </div>
+-        </div>
+-      </a>
+-
+-      <a href="tel:{{ contact_info.phone|default:"+201501551593" }}"
+-         class="contact-card mb-3 text-decoration-none"
+-         style="background: linear-gradient(135deg, #06B6D4, #0891B2);">
+-        <div class="d-flex align-items-center gap-3 text-white">
+-          <i class="bi bi-telephone-fill fs-2"></i>
+-          <div>
+-            <div class="fw-bold">اتصل بنا</div>
+-            <small><span dir="ltr">{{ contact_info.phone|default:"+201501551593" }}</span></small>
+-          </div>
+-        </div>
+-      </a>
+-
+       {% if contact_info.email %}<a href="mailto:{{ contact_info.email }}"
+          class="contact-card text-decoration-none"
+          style="background: linear-gradient(135deg, #6366F1, #4F46E5);">
+@@ -119,7 +94,7 @@
+               <div class="col-md-6">
+                 <label class="form-label fw-semibold small">موبايلك <span class="text-danger">*</span></label>
+                 <input type="tel" name="phone" class="form-control" required
+-                       placeholder="+201501551593">
++                       placeholder="01xxxxxxxxx">
+               </div>
+               <div class="col-md-6">
+                 <label class="form-label fw-semibold small">البريد الإلكتروني</label>
+diff --git a/templates/landing/free_trial_register.html b/templates/landing/free_trial_register.html
+index 20c48c9..3856ce7 100644
+--- a/templates/landing/free_trial_register.html
++++ b/templates/landing/free_trial_register.html
+@@ -108,12 +108,9 @@
+ 
+       <div class="text-center mt-4">
+         <div class="text-muted small mb-2">أو تواصل معنا مباشرة:</div>
+-        <a href="https://wa.me/{{ sales_whatsapp }}" target="_blank" class="btn btn-success btn-sm me-2">
+-          <i class="bi bi-whatsapp me-1"></i>واتساب
+-        </a>
+-        <a href="tel:{{ sales_phone }}" class="btn btn-outline-primary btn-sm">
+-          <i class="bi bi-telephone me-1"></i>{{ sales_phone }}
+-        </a>
++        {% if sales_email %}<a href="mailto:{{ sales_email }}" class="btn btn-outline-primary btn-sm">
++          <i class="bi bi-envelope me-1"></i><span dir="ltr">{{ sales_email }}</span>
++        </a>{% endif %}
+       </div>
+ 
+     </div>
+diff --git a/templates/landing/free_trial_success.html b/templates/landing/free_trial_success.html
+index 0afd98c..3c1badb 100644
+--- a/templates/landing/free_trial_success.html
++++ b/templates/landing/free_trial_success.html
+@@ -90,14 +90,14 @@
+           <i class="bi bi-box-arrow-in-left me-2"></i>الدخول الآن
+         </a>
+ 
+-        <a href="https://wa.me/{{ sales_whatsapp }}" target="_blank" class="btn btn-success btn-lg px-4"
++        {% if sales_email %}<a href="mailto:{{ sales_email }}" class="btn btn-success btn-lg px-4"
+            style="border-radius:14px;">
+-          <i class="bi bi-whatsapp me-2"></i>تواصل معنا
+-        </a>
++          <i class="bi bi-envelope me-2"></i>تواصل معنا
++        </a>{% endif %}
+       </div>
+ 
+       <div class="text-center text-muted small">
+-        تحتاج مساعدة؟ تواصل معنا: {{ sales_phone }}
++        تحتاج مساعدة؟ تواصل معنا: <span dir="ltr">{{ sales_email }}</span>
+       </div>
+ 
+     </div>
+diff --git a/templates/landing/home.html b/templates/landing/home.html
+index e4d0b80..3bb95f2 100644
+--- a/templates/landing/home.html
++++ b/templates/landing/home.html
+@@ -200,7 +200,7 @@
+       <p class="cta-final-subtitle" data-ar="انضم لمئات الشركات اللي بتدير أعمالها بذكاء" data-en="Join hundreds of companies">انضم لمئات الشركات اللي بتدير أعمالها بذكاء</p>
+       <div class="cta-final-actions">
+         <a href="{% url 'landing:free_trial' %}" class="btn-primary-hero"><span>🚀</span><span data-ar="احصل على عرض سعر" data-en="Get Free Quote">احصل على عرض سعر</span></a>
+-        <a href="https://wa.me/201501551593" class="btn-secondary-hero" target="_blank"><span>💬</span><span data-ar="واتساب" data-en="WhatsApp">واتساب</span></a>
++        <a href="mailto:motionhr.eg@gmail.com" class="btn-secondary-hero"><span>✉️</span><span data-ar="راسلنا بالإيميل" data-en="Email Us">راسلنا بالإيميل</span></a>
+       </div>
+     </div>
+   </section>
+diff --git a/templates/reports/_report_footer.html b/templates/reports/_report_footer.html
+index 0a4afdf..47c397d 100644
+--- a/templates/reports/_report_footer.html
++++ b/templates/reports/_report_footer.html
+@@ -5,7 +5,7 @@
+     MotionHR — HR in Motion — إدارة بسلاسة
+   </div>
+   <div style="font-size:.72rem; color:#cbd5e1; margin-top:2px;">
+-    © 2026 MotionHR. All rights reserved. | (+20)01501551593
++    © 2026 MotionHR. All rights reserved. | motionhr.eg@gmail.com
+   </div>
+   <div style="font-size:.72rem; color:#cbd5e1; margin-top:2px;">
+     تم الإنشاء بواسطة نظام MotionHR — {% now "Y/m/d H:i" %}
+diff --git a/templates/subscriptions/contact_sales.html b/templates/subscriptions/contact_sales.html
+index ce66faf..7b60d29 100644
+--- a/templates/subscriptions/contact_sales.html
++++ b/templates/subscriptions/contact_sales.html
+@@ -61,33 +61,17 @@
+ 
+   <div class="row g-4 mb-5">
+ 
+-    <!-- واتساب -->
+-    <div class="col-md-6">
++    <!-- إيميل -->
++    <div class="col-md-8 mx-auto">
+       <div class="contact-card text-center">
+-        <div class="contact-icon mx-auto" style="background:#dcfce7; color:#15803d;">
+-          <i class="bi bi-whatsapp"></i>
++        <div class="contact-icon mx-auto" style="background:#e0e7ff; color:#4338ca;">
++          <i class="bi bi-envelope-fill"></i>
+         </div>
+-        <h6 class="fw-bold mb-2">واتساب</h6>
+-        <p class="text-muted small mb-3">تواصل معنا مباشرة على واتساب</p>
+-        <a href="https://wa.me/201501551593?text=السلام عليكم، أنا مهتم بنظام MotionHR لشركتي وأود معرفة المزيد عن الباقات والأسعار."
+-           target="_blank"
+-           class="btn btn-success w-100 fw-bold">
+-          <i class="bi bi-whatsapp me-2"></i><span dir="ltr">+201501551593</span>
+-        </a>
+-      </div>
+-    </div>
+-
+-    <!-- هاتف -->
+-    <div class="col-md-6">
+-      <div class="contact-card text-center">
+-        <div class="contact-icon mx-auto" style="background:#dbeafe; color:#1d4ed8;">
+-          <i class="bi bi-telephone-fill"></i>
+-        </div>
+-        <h6 class="fw-bold mb-2">اتصال مباشر</h6>
+-        <p class="text-muted small mb-3">متاحون من الأحد للخميس</p>
+-        <a href="tel:+201501551593"
++        <h6 class="fw-bold mb-2">البريد الإلكتروني</h6>
++        <p class="text-muted small mb-3">ابعتلنا وهنرد عليك في أقرب وقت</p>
++        <a href="mailto:motionhr.eg@gmail.com?subject=MotionHR"
+            class="btn btn-primary w-100 fw-bold">
+-          <i class="bi bi-telephone-fill me-2"></i><span dir="ltr">+201501551593</span>
++          <i class="bi bi-envelope-fill me-2"></i><span dir="ltr">motionhr.eg@gmail.com</span>
+         </a>
+       </div>
+     </div>
+@@ -113,9 +97,9 @@
+         <span class="info-value">MotionHR — HR in Motion</span>
+       </div>
+       <div class="info-row">
+-        <i class="bi bi-telephone-fill text-success" style="font-size:1.1rem; width:24px;"></i>
+-        <span class="info-label">هاتف / واتساب</span>
+-        <span class="info-value"><span dir="ltr">+201501551593</span>
++        <i class="bi bi-envelope-fill text-success" style="font-size:1.1rem; width:24px;"></i>
++        <span class="info-label">البريد الإلكتروني</span>
++        <span class="info-value"><span dir="ltr">motionhr.eg@gmail.com</span></span>
+       </div>
+       <div class="info-row">
+         <i class="bi bi-clock-fill text-info" style="font-size:1.1rem; width:24px;"></i>
+diff --git a/templates/subscriptions/upsell_page.html b/templates/subscriptions/upsell_page.html
+index e6bfd8a..155c22a 100644
+--- a/templates/subscriptions/upsell_page.html
++++ b/templates/subscriptions/upsell_page.html
+@@ -143,21 +143,6 @@
+     <p class="mb-4" style="color:#94a3b8;">تواصل معنا الآن وفعّل هذه الوحدة في دقائق</p>
+ 
+     <div class="d-flex justify-content-center gap-3 flex-wrap">
+-      <a href="https://wa.me/{{ sales_whatsapp }}?text={{ feature.whatsapp_text|urlencode }}"
+-         target="_blank"
+-         class="cta-btn"
+-         style="background:#25d366; color:white;">
+-        <i class="bi bi-whatsapp" style="font-size:1.3rem;"></i>
+-        تواصل عبر واتساب
+-      </a>
+-
+-      <a href="tel:{{ sales_phone }}"
+-         class="cta-btn"
+-         style="background:{{ feature.color }}; color:white;">
+-        <i class="bi bi-telephone-fill"></i>
+-        اتصل بنا
+-      </a>
+-
+       {% if sales_email %}
+       <a href="mailto:{{ sales_email }}?subject={{ feature.title|urlencode }}"
+          class="cta-btn"
