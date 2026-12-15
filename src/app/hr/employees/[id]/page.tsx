@@ -53,8 +53,10 @@ interface EmployeeData {
   direct_manager_id?: number | null;
   direct_manager_name?: string;
   worker_type: string;
+  track_attendance?: boolean;
   weekly_off_days?: number[];
   weekly_off_label?: string;
+  weekly_off_since?: string | null;
   contract_type: string;
   contract_start_date?: string;
   contract_end_date?: string;
@@ -159,6 +161,7 @@ function FField({
       <label className="text-xs text-muted-foreground mb-1 block">{label}</label>
       <Input
         type={type}
+        dir={type === "tel" ? "ltr" : undefined}
         value={value}
         onChange={e => onChange(e.target.value)}
         placeholder={placeholder}
@@ -343,7 +346,9 @@ export default function EmployeeDetailPage() {
       job_title_id: String(emp.job_title_id || ""),
       direct_manager_id: String(emp.direct_manager_id || ""),
       worker_type: emp.worker_type || "office",
+      track_attendance: emp.track_attendance ? "true" : "false",
       weekly_off_days: (emp.weekly_off_days || []).join(","),
+      weekly_off_since: emp.weekly_off_since || "",
       contract_type: emp.contract_type || "permanent",
       contract_end_date: emp.contract_end_date || "",
       basic_salary: String(emp.basic_salary ?? ""),
@@ -409,7 +414,9 @@ export default function EmployeeDetailPage() {
         basic_salary: form.basic_salary ? Number(form.basic_salary) : 0,
         insurance_base_salary: form.insurance_base_salary ? Number(form.insurance_base_salary) : null,
         has_insurance: form.has_insurance === "true",
+        track_attendance: form.track_attendance === "true",
         weekly_off_days: (form.weekly_off_days || "").split(",").filter(Boolean).map(Number),
+        weekly_off_since: form.weekly_off_since || null,
       };
 
       const res = await fetch(`/api/employees/${params.id}`, {
@@ -752,8 +759,8 @@ export default function EmployeeDetailPage() {
                     <option value="divorced">{ar ? "مطلق" : "Divorced"}</option>
                     <option value="widowed">{ar ? "أرمل" : "Widowed"}</option>
                   </FSel>
-                  <FField label={ar ? "رقم الموبايل *" : "Phone *"} value={form.phone} onChange={v => set("phone", v)} />
-                  <FField label={ar ? "رقم موبايل 2" : "Phone 2"} value={form.phone2} onChange={v => set("phone2", v)} />
+                  <FField label={ar ? "رقم الموبايل *" : "Phone *"} value={form.phone} onChange={v => set("phone", v)} type="tel" />
+                  <FField label={ar ? "رقم موبايل 2" : "Phone 2"} value={form.phone2} onChange={v => set("phone2", v)} type="tel" />
                   <FField label={ar ? "البريد الإلكتروني" : "Email"} value={form.email} onChange={v => set("email", v)} type="email" />
                   <FField label={ar ? "العنوان" : "Address"} value={form.address} onChange={v => set("address", v)} />
                   <FField label={ar ? "المدينة" : "City"} value={form.city} onChange={v => set("city", v)} />
@@ -805,6 +812,10 @@ export default function EmployeeDetailPage() {
                     <option value="field_free">{ar ? "ميداني حر" : "Field Free"}</option>
                     <option value="field_assigned">{ar ? "ميداني محدد" : "Field Assigned"}</option>
                   </FSel>
+                  <FSel label={ar ? "الحضور والانصراف (للمديرين والـ HR)" : "Attendance tracking (managers & HR)"} value={form.track_attendance} onChange={v => set("track_attendance", v)}>
+                    <option value="false">{ar ? "معفي من الحضور والانصراف" : "Exempt from attendance"}</option>
+                    <option value="true">{ar ? "يتحسب له حضور وانصراف زي أي موظف" : "Tracked like any employee"}</option>
+                  </FSel>
                   <div className="col-span-2 space-y-2">
                     <label className="text-sm font-medium">{ar ? "يوم الإجازة الأسبوعية" : "Weekly Day Off"}</label>
                     <div className="flex flex-wrap gap-2">
@@ -823,10 +834,20 @@ export default function EmployeeDetailPage() {
                         );
                       })}
                     </div>
+                    {(form.weekly_off_days || "") !== "" && (
+                      <div className="max-w-xs">
+                        <FField
+                          label={ar ? "من تاريخ" : "From date"}
+                          value={form.weekly_off_since}
+                          onChange={v => set("weekly_off_since", v)}
+                          type="date"
+                        />
+                      </div>
+                    )}
                     <p className="text-xs text-muted-foreground">
                       {ar
-                        ? "لو اخترت يوم، هو اللي يتحسب إجازة الموظف بدل أيام الشيفت. سيبها فاضية عشان يمشي على أيام الشيفت."
-                        : "If set, these days replace the shift's days off for this employee. Leave empty to follow the shift."}
+                        ? "لو اخترت يوم، هو اللي يتحسب إجازة الموظف بدل أيام الشيفت من التاريخ ده (لو سيبت التاريخ فاضي: من النهارده). سيب الأيام فاضية عشان يمشي على أيام الشيفت."
+                        : "If set, these days replace the shift's days off from this date (empty date: from today). Leave the days empty to follow the shift."}
                     </p>
                   </div>
                 </div>
@@ -840,6 +861,10 @@ export default function EmployeeDetailPage() {
                   <Field label={ar ? "المدير المباشر" : "Direct Manager"} value={employee.direct_manager_name} />
                   <Field label={ar ? "نوع الموظف" : "Worker Type"} value={workerTypeLabel(employee.worker_type, ar)} />
                   <Field label={ar ? "الحالة" : "Status"} value={employee.status} />
+                  {employee.track_attendance && (
+                    <Field label={ar ? "الحضور والانصراف (للمديرين والـ HR)" : "Attendance tracking (managers & HR)"}
+                      value={ar ? "يتحسب له حضور وانصراف زي أي موظف" : "Tracked like any employee"} />
+                  )}
                   <Field
                     label={ar ? "يوم الإجازة الأسبوعية" : "Weekly Day Off"}
                     value={employee.weekly_off_label || (ar ? "حسب الشيفت" : "Per shift")}
@@ -874,11 +899,11 @@ export default function EmployeeDetailPage() {
                   </>}
 
                   {showInstapay && (
-                    <FField label={ar ? "رقم انستاباي" : "InstaPay Phone"} value={form.instapay_phone} onChange={v => set("instapay_phone", v)} />
+                    <FField label={ar ? "رقم انستاباي" : "InstaPay Phone"} value={form.instapay_phone} onChange={v => set("instapay_phone", v)} type="tel" />
                   )}
 
                   {showWallet && <>
-                    <FField label={ar ? "رقم المحفظة" : "Wallet Phone"} value={form.wallet_phone} onChange={v => set("wallet_phone", v)} />
+                    <FField label={ar ? "رقم المحفظة" : "Wallet Phone"} value={form.wallet_phone} onChange={v => set("wallet_phone", v)} type="tel" />
                     <FField label={ar ? "مزود المحفظة" : "Wallet Provider"} value={form.wallet_provider} onChange={v => set("wallet_provider", v)} />
                   </>}
                 </div>
