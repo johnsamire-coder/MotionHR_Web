@@ -7,11 +7,6 @@ export const APP_CONFIG = {
   fullName: "MotionHR - Workforce Platform",
   description: "The Workforce Operating System",
   version: "1.0.0",
-  designedBy: {
-    name: "Eng/John Samir",
-    company: "JS Solutions",
-    label: "Designed & Developed by",
-  },
 } as const;
 
 // Use proxy in browser to avoid CORS

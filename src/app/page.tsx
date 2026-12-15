@@ -65,7 +65,6 @@ export default function LandingPage() {
     mailDesc:      ar ? "مناسب لو عايز تبعت تفاصيل شركتك أو طلب رسمي." : "Ideal for sending company details or formal requests.",
     demoCard:      ar ? "جرّب النظام" : "Try the System",
     demoCardDesc:  ar ? "ادخل على النسخة وشوف تجربة النظام بنفسك." : "Enter the demo and experience the system yourself.",
-    footerBy:      ar ? "صمّم وطوّر بواسطة" : "Designed & Developed by",
     liveOverview:  ar ? "نظرة مباشرة على التشغيل" : "Live Operations Overview",
     portals3:      ar ? "بوابات النظام" : "System Portals",
     bookLive:      ar ? "احجز عرض مباشر" : "Book a Live Demo",
@@ -445,10 +444,7 @@ export default function LandingPage() {
               <Image src="/brand/icon/icon-gradient.png" alt="MotionHR"
                 width={32} height={32} style={{width:"auto",height:"auto"}} className="rounded-lg" />
               <div className="text-sm text-muted-foreground">
-                © 2026 MotionHR — {t.footerBy}{" "}
-                <span className="font-semibold text-foreground">Eng/John Samir</span>
-                {" "}/{" "}
-                <span className="text-brand-primary font-semibold">JS Solutions</span>
+                © 2026 MotionHR
               </div>
             </div>
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
