@@ -54,6 +54,8 @@ interface EmployeeData {
   direct_manager_name?: string;
   worker_type: string;
   track_attendance?: boolean;
+  weekly_off_days?: number[];
+  weekly_off_label?: string;
   contract_type: string;
   contract_start_date?: string;
   contract_end_date?: string;
@@ -237,6 +239,17 @@ const extractArray = (payload: any, keys: string[]) => {
   return [];
 };
 
+// أيام الأسبوع بأرقام الباك إند (date.weekday: 0=الاثنين .. 6=الأحد)، مرتبة من السبت
+const WEEK_DAYS = [
+  { n: 5, ar: "السبت", en: "Sat" },
+  { n: 6, ar: "الأحد", en: "Sun" },
+  { n: 0, ar: "الاثنين", en: "Mon" },
+  { n: 1, ar: "الثلاثاء", en: "Tue" },
+  { n: 2, ar: "الأربعاء", en: "Wed" },
+  { n: 3, ar: "الخميس", en: "Thu" },
+  { n: 4, ar: "الجمعة", en: "Fri" },
+];
+
 export default function EmployeeDetailPage() {
   const router = useRouter();
   const params = useParams();
@@ -333,6 +346,7 @@ export default function EmployeeDetailPage() {
       direct_manager_id: String(emp.direct_manager_id || ""),
       worker_type: emp.worker_type || "office",
       track_attendance: emp.track_attendance ? "true" : "false",
+      weekly_off_days: (emp.weekly_off_days || []).join(","),
       contract_type: emp.contract_type || "permanent",
       contract_end_date: emp.contract_end_date || "",
       basic_salary: String(emp.basic_salary ?? ""),
@@ -399,6 +413,7 @@ export default function EmployeeDetailPage() {
         insurance_base_salary: form.insurance_base_salary ? Number(form.insurance_base_salary) : null,
         has_insurance: form.has_insurance === "true",
         track_attendance: form.track_attendance === "true",
+        weekly_off_days: (form.weekly_off_days || "").split(",").filter(Boolean).map(Number),
       };
 
       const res = await fetch(`/api/employees/${params.id}`, {
@@ -623,6 +638,11 @@ export default function EmployeeDetailPage() {
                       {employee.shift_timing && <span className="opacity-80" dir="ltr">({employee.shift_timing})</span>}
                     </Badge>
                   )}
+                  {employee.weekly_off_label && (
+                    <Badge className="bg-sky-400/30 text-sky-100 border border-sky-300/40">
+                      {ar ? `الإجازة: ${employee.weekly_off_label}` : `Day off: ${employee.weekly_off_label}`}
+                    </Badge>
+                  )}
                 </div>
               </div>
             </div>
@@ -793,6 +813,30 @@ export default function EmployeeDetailPage() {
                     <option value="false">{ar ? "معفي من الحضور والانصراف" : "Exempt from attendance"}</option>
                     <option value="true">{ar ? "يتحسب له حضور وانصراف زي أي موظف" : "Tracked like any employee"}</option>
                   </FSel>
+                  <div className="col-span-2 space-y-2">
+                    <label className="text-sm font-medium">{ar ? "يوم الإجازة الأسبوعية" : "Weekly Day Off"}</label>
+                    <div className="flex flex-wrap gap-2">
+                      {WEEK_DAYS.map(d => {
+                        const sel = (form.weekly_off_days || "").split(",").filter(Boolean).map(Number);
+                        const on = sel.includes(d.n);
+                        return (
+                          <button
+                            key={d.n}
+                            type="button"
+                            onClick={() => set("weekly_off_days", (on ? sel.filter(x => x !== d.n) : [...sel, d.n]).sort((a, b) => a - b).join(","))}
+                            className={`px-3 py-1.5 rounded-full text-sm border transition-colors ${on ? "bg-amber-500 text-white border-amber-500" : "bg-transparent border-border text-muted-foreground hover:bg-muted"}`}
+                          >
+                            {ar ? d.ar : d.en}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {ar
+                        ? "لو اخترت يوم، هو اللي يتحسب إجازة الموظف بدل أيام الشيفت. سيبها فاضية عشان يمشي على أيام الشيفت."
+                        : "If set, these days replace the shift's days off for this employee. Leave empty to follow the shift."}
+                    </p>
+                  </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-6">
@@ -808,6 +852,10 @@ export default function EmployeeDetailPage() {
                     <Field label={ar ? "الحضور والانصراف (للمديرين والـ HR)" : "Attendance tracking (managers & HR)"}
                       value={ar ? "يتحسب له حضور وانصراف زي أي موظف" : "Tracked like any employee"} />
                   )}
+                  <Field
+                    label={ar ? "يوم الإجازة الأسبوعية" : "Weekly Day Off"}
+                    value={employee.weekly_off_label || (ar ? "حسب الشيفت" : "Per shift")}
+                  />
                   <Field
                     label={ar ? "الشيفت ومواعيد العمل" : "Work Shift & Hours"}
                     value={employee.shift_name ? `${employee.shift_name} ${employee.shift_timing ? '(' + employee.shift_timing + ')' : ''}` : (ar ? "غير معين" : "Unassigned")}
